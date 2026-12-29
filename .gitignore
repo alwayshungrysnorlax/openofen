@@ -17,3 +17,7 @@ bugreport*
 
 test-results/
 playwright-report/
+
+# Rendered by `npm run store-images`
+native/store/android/
+native/store/iphone/

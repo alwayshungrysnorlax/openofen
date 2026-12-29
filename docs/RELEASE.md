@@ -22,7 +22,12 @@ Outline. The workflows are added in milestone 3. **Nothing is pushed, published 
 ## Android
 
 - `package.json` is the only place for the version; the version code is derived from it.
-- Signing reads `OPENOFEN_KEYSTORE`, `OPENOFEN_KEYSTORE_PASSWORD`, `OPENOFEN_KEY_ALIAS` and `OPENOFEN_KEY_PASSWORD`. Without them the release build is unsigned.
+- Every package uploaded to Google needs a higher version code, so raise the version in `package.json` first.
+- Gradle always builds the release unsigned. `play.yml` builds, then signs in a separate job without npm and Gradle. It runs only when started by hand and uploads nothing to Google.
+- It needs the environment `play`, with the same rules as `testflight` (only `main`, approval of the owner). Secrets: `PLAY_UPLOAD_KEYSTORE` (PKCS12 file as base64) and `PLAY_UPLOAD_PASSWORD`. The owner creates the key, keeps an offline backup and never commits it:
+  `keytool -genkeypair -keystore openofen-upload.p12 -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=OpenOfen"`
+- This is only the upload key. Google signs the app for the phones with its own key (Play App Signing) and can replace a lost upload key. An APK from GitHub therefore has another signature than the one from Google Play: one cannot update the other, the app must be removed first.
+- Pictures for both stores: `npm run store-images` writes them to `native/store/`. Forms and texts: see `STORE.md`.
 - The app has no INTERNET permission. Verify on a real phone that it still loads.
 - Notifications use inexact alarms on purpose, see `src/app/effects.ts`.
 

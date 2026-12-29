@@ -1,0 +1,77 @@
+# Builds and signs the package for Google Play. Never runs by itself, and uploads nothing to Google:
+# the owner starts it by hand and puts the result into the Play Console.
+# Needs the secrets PLAY_UPLOAD_KEYSTORE and PLAY_UPLOAD_PASSWORD, see docs/RELEASE.md.
+name: Package for Google Play
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play
+
+jobs:
+  # Runs the code of all npm and Gradle packages, so it must never see the key.
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run e2e
+      - run: npm run build:android
+      - run: ./gradlew --no-daemon bundleRelease assembleRelease lintRelease
+        working-directory: native/android
+      - name: Check permissions of the finished app
+        run: |
+          aapt2="$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)"
+          "$aapt2" dump permissions native/android/app/build/outputs/apk/release/app-release-unsigned.apk | node scripts/check-android-permissions.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OpenOfen-unsigned
+          path: native/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 1
+
+  # Sees the key: no checkout, no npm, no Gradle, only the tools of the JDK.
+  sign:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: play
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: OpenOfen-unsigned
+          path: ${{ runner.temp }}
+      - name: Sign
+        env:
+          PLAY_UPLOAD_KEYSTORE: ${{ secrets.PLAY_UPLOAD_KEYSTORE }}
+          PLAY_UPLOAD_PASSWORD: ${{ secrets.PLAY_UPLOAD_PASSWORD }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/upload.p12"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$PLAY_UPLOAD_KEYSTORE" | base64 --decode > "$key"
+          jarsigner -keystore "$key" -storepass:env PLAY_UPLOAD_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 \
+            -signedjar "$RUNNER_TEMP/OpenOfen.aab" "$RUNNER_TEMP/app-release.aab" upload
+          jarsigner -verify "$RUNNER_TEMP/OpenOfen.aab" | grep -q 'jar verified'
+          sha256sum "$RUNNER_TEMP/OpenOfen.aab" | cut -d' ' -f1 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OpenOfen-google-play
+          path: ${{ runner.temp }}/OpenOfen.aab
+          retention-days: 7

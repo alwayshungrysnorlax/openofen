@@ -15,5 +15,5 @@ No data leaves the device.
 
 - No account, server, analytics, advertising or crash reporting.
 - The app talks only to your oven over Bluetooth. The web version additionally loads its own files from the host it is served from; that host sees the usual connection data, such as your IP address.
-- Settings and programme names stay on your device and are removed with the app or the browser data.
+- Settings stay on your device and are removed with the app or the browser data.
 - The diagnostic log stays on the device unless you copy and share it yourself. It must never contain Bluetooth addresses, device ids, keys or pairing codes.

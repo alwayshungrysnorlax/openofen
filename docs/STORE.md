@@ -38,6 +38,41 @@ Unofficial app for the BZO 3.0 oven. Not a product of the manufacturer and not a
 > The app controls a household oven over Bluetooth LE. No oven is needed for the review: tap "Ohne Ofen ausprobieren" / "Try without an oven" on the first screen. Hold the round button to start, tap "Vorspulen" / "Skip ahead" to reach the end. A video with the real oven is attached.
 > The app is unofficial and says so. It names the oven model only to state what it works with. The Bluetooth protocol was observed on the developer's own oven; the app contains no code or assets of the manufacturer.
 
+## Google Play forms
+
+Answers for the Play Console. The wording there may differ a little.
+
+| Form | Answer |
+|---|---|
+| App or game, price | App, free. Free can never be changed to paid |
+| Category | House & Home |
+| Default language | German (de-DE), plus English (en-GB) |
+| Privacy policy | https://github.com/alwayshungrysnorlax/openofen/blob/main/PRIVACY.md |
+| App access | All functions are available without a login. Add the reviewer notes above |
+| Ads | None |
+| Content rating | Category "All other app types"; every question no |
+| Target audience | 18 and over: the app operates an oven. Not made for children |
+| Data safety | See below |
+| Government, finance, health, news | No to all |
+| Advertising ID | Not used |
+
+Pictures: `native/store/play-icon-512.png`, and per language `feature-graphic.png` and the screenshots in `native/store/android/`.
+
+### Closed test
+
+A new personal account needs at least 12 testers who stay opted in for 14 days in a row before Google allows the public release. Testers need an Android phone and a Google account, but no oven. Text for the invitation:
+
+> Hallo! Ich habe eine kostenlose App gebaut, mit der man den Backofen BZO 3.0 per Bluetooth bedient. Damit Google sie im Play Store freigibt, brauche ich mindestens 12 Leute, die sie 14 Tage lang testen. Du brauchst ein Android-Handy, aber keinen Ofen.
+>
+> 1. Schick mir die E-Mail-Adresse deines Google-Kontos.
+> 2. Du bekommst von mir einen Link. Öffne ihn am Handy, nimm am Test teil und installiere die App.
+> 3. Tipp in der App auf „Ohne Ofen ausprobieren“ und probiere sie an ein paar Tagen aus.
+> 4. Bleib bitte mindestens 14 Tage angemeldet und lass die App so lange installiert.
+>
+> Sag mir gern, was dir auffällt, auch Kleinigkeiten. Die App hat keine Werbung und sammelt keine Daten. Danke!
+
+Write down what the testers report and what was changed because of it: Google asks for that in the application for the public release.
+
 ## Data safety
 
 No data collected, no data shared. Android permissions: Bluetooth (find and connect to the oven), notifications (baking time is over), vibration. Location is requested only up to Android 11, where the system demands it for Bluetooth scanning.

@@ -22,20 +22,9 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // The key never lives in the repository. CI passes it through protected secrets.
-    signingConfigs {
-        release {
-            if (System.getenv('OPENOFEN_KEYSTORE')) {
-                storeFile file(System.getenv('OPENOFEN_KEYSTORE'))
-                storePassword System.getenv('OPENOFEN_KEYSTORE_PASSWORD')
-                keyAlias System.getenv('OPENOFEN_KEY_ALIAS')
-                keyPassword System.getenv('OPENOFEN_KEY_PASSWORD')
-            }
-        }
-    }
     buildTypes {
         release {
-            if (System.getenv('OPENOFEN_KEYSTORE')) signingConfig signingConfigs.release
+            // Unsigned on purpose: no build step may see the key, see .github/workflows/play.yml.
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
