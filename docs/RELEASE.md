@@ -31,7 +31,7 @@ Outline. The workflows are added in milestone 3. **Nothing is pushed, published 
 - Needs a Mac or the macOS runner. Run `npx cap sync ios` there: it cannot create the package links on Windows without developer mode.
 - `testflight.yml` builds and uploads. It runs only when started by hand, takes the version from `package.json` and the build number from the run.
 - It needs an App Store Connect API key with the Admin role, because Apple's cloud signing refuses lesser roles. They belong into the protected environment `testflight`, limited to the branch `main` and to the owner's approval, never into the repository secrets. Secrets: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the whole file). Variable: `APPLE_TEAM_ID`. Revoke the key at Apple if it may have leaked.
-- On a free account GitHub may offer protected environments only in public repositories. In that case publish the repository before the key is stored.
+- The environment `testflight` exists since 2026-12-29: only the branch `main`, every run waits for the approval of the owner, administrators cannot skip it. Keep the repository public, or check first that these rules survive on the account in use.
 - The bundle id and the app entry in App Store Connect are created by hand before the first upload.
 - An "internal only" build can never go to the App Store. Untick the box for the release candidate.
 - Apple is expected to demand the iOS 27 SDK from April 2027, check its "Upcoming Requirements" page. Then change the runner from `macos-26` to an image with Xcode 27.
