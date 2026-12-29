@@ -93,7 +93,8 @@ export function encodeCommand(seq: number, command: Command): Frame {
 
 // ---------- replies: every byte is treated as hostile ----------
 
-export type Phase = 'ready' | 'baking' | 'paused' | 'unknown';
+/** `finished`: the programme ran to its end and nobody has touched the oven since. */
+export type Phase = 'ready' | 'baking' | 'paused' | 'finished' | 'unknown';
 
 export interface OvenStatus {
   readonly phase: Phase;
@@ -118,6 +119,7 @@ const STATUS_PAYLOAD_LENGTH = 0x1c;
 export function phaseOf(stateByte: number): Phase {
   switch (stateByte) {
     case 0x00: return 'ready';
+    case 0x10: return 'finished';
     case 0x16: return 'baking';
     case 0x30: return 'paused';
     default: return 'unknown';

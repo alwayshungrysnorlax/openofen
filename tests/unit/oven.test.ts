@@ -248,6 +248,7 @@ describe('when things go wrong at the worst moment', () => {
     await start('07');
     if (abort) sim.openDoor();
     clock.sleep(2 * 3_600_000);
+    sim.openDoor(); // someone took the rolls out, the oven is ready again
     await clock.run(oven.refresh());
     expect(oven.snapshot.end).toBe('unseen');
   });
@@ -304,8 +305,35 @@ describe('baking', () => {
   it('runs a whole programme to the end', async () => {
     await start('00');
     await clock.advance(364_000);
-    expect(oven.snapshot).toMatchObject({ link: 'connected', end: 'finished' });
+    expect(oven.snapshot).toMatchObject({ link: 'connected', end: 'finished', endWatched: true });
+    expect(phase()).toBe('finished');
+    const { endedAt } = oven.snapshot;
+    sim.openDoor();
+    await clock.advance(5000);
     expect(phase()).toBe('ready');
+    expect(oven.snapshot).toMatchObject({ end: 'finished', endedAt });
+  });
+
+  it('believes an oven that says it finished, but not that it saw when', async () => {
+    await start('00');
+    sim.dropLink();
+    await clock.advance(3_600_000);
+    await clock.run(oven.connect());
+    expect(oven.snapshot).toMatchObject({ end: 'finished', endWatched: false });
+  });
+
+  it('starts from the finished state only after the oven is back in state 0x00', async () => {
+    await start('00');
+    await clock.advance(364_000);
+    log.sent.length = 0;
+    expect(await start('rebake')).toBe('started');
+    expect(log.sent).toEqual(['readStatus', 'stop', 'readStatus', 'select', 'readStatus', 'start', 'readStatus']);
+    await clock.advance(64_000);
+    expect(phase()).toBe('finished');
+    log.sent.length = 0;
+    sim.faults.ignoreStop = true;
+    expect(await start('rebake')).toBe('not-ready');
+    expect(count('start') + count('select')).toBe(0);
   });
 
   it('counts down between polls and is marked as real', async () => {
@@ -355,6 +383,7 @@ describe('baking', () => {
     await start('00');
     sim.dropLink();
     await clock.advance(400_000);
+    sim.openDoor();
     await clock.run(oven.connect());
     expect(oven.snapshot.end).toBe('unseen');
   });

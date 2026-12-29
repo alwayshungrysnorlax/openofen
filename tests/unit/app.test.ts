@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { notificationPlan } from '../../src/app/notification-plan';
 import { DEFAULT_SETTINGS, parseSettings } from '../../src/app/settings';
 import { Store } from '../../src/app/store';
 import type { RealTransport } from '../../src/app/store';
@@ -186,6 +187,33 @@ describe('settings', () => {
 
   it('ignores a prototype smuggled into stored data', () => {
     expect(parseSettings('{"__proto__":{"deviceId":"x"},"learned":{"__proto__":{"00":3}}}')).toEqual(DEFAULT_SETTINGS);
+  });
+});
+
+describe('notification at the end', () => {
+  it('is announced at once when a locked phone sees the end before the planned time was delivered', async () => {
+    await startBaking();
+    const planned = notificationPlan(store.snapshot.value, null, true);
+    expect(planned).toBeTypeOf('number');
+    await clock.advance(364_000);
+    expect(store.screen.value).toBe('done');
+    expect(notificationPlan(store.snapshot.value, planned, true)).toBe('now');
+    // Never twice, and not when the person is looking at the screen.
+    expect(notificationPlan(store.snapshot.value, 'now', true)).toBe('keep');
+    expect(notificationPlan(store.snapshot.value, planned, false)).toBeNull();
+    // Locking the phone after the end was seen announces nothing.
+    expect(notificationPlan(store.snapshot.value, null, true)).toBeNull();
+  });
+
+  it('is cancelled by stop and kept in an unknown state', async () => {
+    await startBaking();
+    const planned = notificationPlan(store.snapshot.value, null, true);
+    sim.faults.stateByte = 0x42;
+    await clock.advance(16_000);
+    expect(notificationPlan(store.snapshot.value, planned, true)).toBe('keep');
+    sim.faults.stateByte = null;
+    await clock.run(store.stop());
+    expect(notificationPlan(store.snapshot.value, planned, true)).toBeNull();
   });
 });
 

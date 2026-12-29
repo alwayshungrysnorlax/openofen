@@ -5,6 +5,8 @@ import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { effect } from '@preact/signals';
 import type { Translate } from '../i18n';
+import { notificationPlan } from './notification-plan';
+import type { NotificationPlan } from './notification-plan';
 import type { Store } from './store';
 
 const NOTIFICATION_ID = 1;
@@ -68,11 +70,19 @@ const inOrder = (job: () => Promise<void>): void => {
   queue = queue.then(job).catch(ignore);
 };
 
-function planNotification(at: number | null, t: Translate): void {
+function planNotification(at: number | 'now' | null, t: Translate): void {
   if (!native) return;
   inOrder(async () => {
+    if (at === 'now') {
+      // The planned one came in time: a second one would ring twice.
+      const { notifications } = await LocalNotifications.getDeliveredNotifications();
+      if (notifications.some(({ id }) => id === NOTIFICATION_ID)) return;
+    } else if (at !== null) {
+      // One left over from the last bake must not count as this one.
+      await LocalNotifications.removeDeliveredNotificationsById({ ids: [NOTIFICATION_ID] });
+    }
     await LocalNotifications.cancel({ notifications: [{ id: NOTIFICATION_ID }] });
-    if (at === null || at <= Date.now()) return;
+    if (at === null || (at !== 'now' && at <= Date.now())) return;
     if ((await LocalNotifications.checkPermissions()).display !== 'granted') return;
     if (Capacitor.getPlatform() === 'android') {
       await LocalNotifications.createChannel({ id: CHANNEL_ID, name: t('notify.channel'), importance: 5, vibration: true });
@@ -83,7 +93,7 @@ function planNotification(at: number | null, t: Translate): void {
         channelId: CHANNEL_ID,
         title: t('notify.title'),
         body: t('notify.body'),
-        schedule: { at: new Date(at), allowWhileIdle: true },
+        ...(at === 'now' ? {} : { schedule: { at: new Date(at), allowWhileIdle: true } }),
         // Never `true`: the plugin would open a system settings page right after the start,
         // on top of the stop button. The oven ends by itself, a slight delay does no harm.
         isExactNotification: false,
@@ -101,13 +111,17 @@ async function notifyInBrowser(t: Translate): Promise<void> {
 // ---------- wiring ----------
 
 export function attachEffects(store: Store, translate: () => Translate): void {
-  let planned: number | null = null;
+  let planned: Exclude<NotificationPlan, 'keep'> = null;
   effect(() => {
-    const { status, receivedAt } = store.snapshot.value;
-    const wanted = store.settings.value.notify && !store.demo.value && status?.phase === 'baking';
-    const at = wanted ? receivedAt + status.remainingSeconds * 1000 : null;
-    if (at === planned) return;
-    if (at !== null && planned !== null && Math.abs(at - planned) < MOVE_THRESHOLD_MS) return;
+    const wanted = store.settings.value.notify && !store.demo.value;
+    const at = notificationPlan(store.snapshot.value, planned, document.hidden);
+    if (!wanted) {
+      if (planned !== null) planNotification(null, translate());
+      planned = null;
+      return;
+    }
+    if (at === 'keep' || at === planned) return;
+    if (typeof at === 'number' && typeof planned === 'number' && Math.abs(at - planned) < MOVE_THRESHOLD_MS) return;
     planned = at;
     planNotification(at, translate());
   });

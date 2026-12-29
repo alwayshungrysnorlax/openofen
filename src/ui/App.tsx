@@ -75,7 +75,7 @@ function Start({ id }: { id: ProgrammeId }) {
       {canStart(s) && (
         <HoldButton
           label={t(rebake ? 'start.holdRebake' : 'start.hold')} plus={rebake}
-          detail={!rebake ? name : store.screen.value === 'done' ? t('start.rebakeLeft', { time: mmss(left) }) : t('start.rebakeDetail')}
+          detail={!rebake ? name : store.screen.value === 'done' && s.status?.phase === 'ready' ? t('start.rebakeLeft', { time: mmss(left) }) : t('start.rebakeDetail')}
           question={t('start.confirm', { programme: name })}
           onStart={() => void store.start(id)}
         />

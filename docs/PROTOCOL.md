@@ -62,7 +62,7 @@ Index 6 would be programme 05, which the manual does not list. It is never used.
 
 | Offset | Meaning |
 |---|---|
-| 0 | State: `00` ready, `16` baking, `30` paused (remaining time stands still; door open is assumed) |
+| 0 | State: `00` ready, `16` baking, `10` programme finished (remaining time 0, seen after a full bake), `30` paused (remaining time stands still; door open is assumed) |
 | 6–7 | uint16 LE × 0.1 °C, chamber temperature assumed |
 | 18–19, 20–21 | uint16 LE, about 377 and 329 on a warm oven, 251 and 191 on a cold one, so probably temperatures × 0.1 °C |
 | 22–23 | uint16 LE, remaining seconds |
@@ -73,7 +73,7 @@ The other bytes are unknown.
 
 ## Not verified on hardware yet
 
-- A full bake to the end, and the state directly afterwards
+- How state `10` ends. The app sends stop before the next start and goes on only if the state is `00` then
 - What the state byte really says when the door is opened, and after it was open for more than 30 seconds
 - Reconnecting while baking
 - `seq` after 255. The code assumes that it wraps to 0

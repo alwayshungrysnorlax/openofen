@@ -24,16 +24,17 @@ export async function installFakeOven(page: Page): Promise<void> {
     let index = 1;
     let endsAt: number | null = null;
     let pausedLeft: number | null = null;
+    let finished = false;
     let connected = false;
 
     const settle = () => {
-      if (endsAt !== null && Date.now() >= endsAt) endsAt = null;
+      if (endsAt !== null && Date.now() >= endsAt) { endsAt = null; finished = true; }
     };
     const status = (seq: number) => {
       settle();
       const total = TOTALS[index] ?? 0;
-      const left = endsAt !== null ? Math.max(0, Math.ceil((endsAt - Date.now()) / 1000) - 1) : pausedLeft ?? total;
-      const state = oven.faults.state ?? (endsAt !== null ? 0x16 : pausedLeft !== null ? 0x30 : 0);
+      const left = finished ? 0 : endsAt !== null ? Math.max(0, Math.ceil((endsAt - Date.now()) / 1000) - 1) : pausedLeft ?? total;
+      const state = oven.faults.state ?? (endsAt !== null ? 0x16 : pausedLeft !== null ? 0x30 : finished ? 0x10 : 0);
       const reported = oven.faults.total ?? total;
       const b = new Array<number>(38).fill(0);
       b[0] = seq; b[1] = 0x18; b[8] = 0x1c; b[10] = state; b[16] = 0xf3; b[17] = 1;
@@ -53,12 +54,12 @@ export async function installFakeOven(page: Page): Promise<void> {
         oven.frames.push(Array.from(f, (x) => x.toString(16).padStart(2, '0')).join(''));
         const [seq = 0, op, , , , command] = f;
         settle();
-        const idle = endsAt === null && pausedLeft === null;
+        const idle = endsAt === null && pausedLeft === null && !finished;
         let reply = [seq, 1];
         if (op === 0x18 && command === 0x14) reply = status(seq);
         else if (op === 0x19 && command === 0x84 && idle) index = f[10] ?? 0;
         else if (op === 0x19 && command === 0x87 && idle && !oven.faults.ignoreStart) endsAt = Date.now() + (TOTALS[index] ?? 0) * 1000;
-        else if (op === 0x19 && command === 0x89 && !oven.faults.ignoreStop) endsAt = pausedLeft = null;
+        else if (op === 0x19 && command === 0x89 && !oven.faults.ignoreStop) { endsAt = pausedLeft = null; finished = false; }
         if (command === 0x87 && oven.faults.dropAfterStart) { oven.dropLink(); return; }
         if (oven.faults.mute) return;
         setTimeout(() => {
@@ -101,6 +102,7 @@ export async function installFakeOven(page: Page): Promise<void> {
       faults: { mute: false, ignoreStop: false, ignoreStart: false, state: null, total: null, index: null, refuseConnect: false, dropAfterStart: false },
       selectOnOven: (i) => { index = i; },
       door: (open) => {
+        if (open) finished = false;
         if (open && endsAt !== null) { pausedLeft = Math.ceil((endsAt - Date.now()) / 1000); endsAt = null; }
         if (!open && pausedLeft !== null) { endsAt = Date.now() + pausedLeft * 1000; pausedLeft = null; }
       },

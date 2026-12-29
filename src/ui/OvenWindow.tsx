@@ -61,7 +61,7 @@ export function OvenWindow() {
   let progress = s.status.totalSeconds > 0 ? 1 - left.seconds / s.status.totalSeconds : 0;
   if (screen === 'done') {
     big = t('time.done');
-    small = t('time.since', { time: wallClock(s.endedAt, language.value) });
+    if (s.endWatched) small = t('time.since', { time: wallClock(s.endedAt, language.value) });
     seconds = null;
     progress = 1;
   } else if (screen === 'ready') {
@@ -69,7 +69,7 @@ export function OvenWindow() {
     big = mmss(seconds);
     small = t('time.doneAt', { time: wallClock(now + seconds * 1000, language.value) });
     progress = 0;
-  } else if (s.status.phase === 'ready') {
+  } else if (s.status.phase === 'ready' || s.status.phase === 'finished') {
     // Start or stop was sent and never confirmed. Any time shown here would be made up.
     big = t('time.unclear');
     seconds = null;

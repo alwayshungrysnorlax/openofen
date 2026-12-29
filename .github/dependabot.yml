@@ -6,6 +6,10 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       development: { dependency-type: development }
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet; the node types follow the Node version in CI.
+      - { dependency-name: typescript, update-types: ['version-update:semver-major'] }
+      - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] }
   - package-ecosystem: gradle
     directory: /native/android
     schedule: { interval: weekly }

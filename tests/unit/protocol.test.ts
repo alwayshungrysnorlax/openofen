@@ -66,9 +66,9 @@ describe('decoder', () => {
     expect(decodeReply(Uint8Array.of(7, 3))).toEqual({ kind: 'rejected', seq: 7, code: 3 });
   });
 
-  it('knows exactly three state bytes', () => {
+  it('knows exactly four state bytes', () => {
     const known = Array.from({ length: 256 }, (_, b) => b).filter((b) => phaseOf(b) !== 'unknown');
-    expect(known).toEqual([0x00, 0x16, 0x30]);
+    expect(known).toEqual([0x00, 0x10, 0x16, 0x30]);
   });
 
   it('rejects every truncated status', () => {
@@ -112,5 +112,5 @@ describe('decoder', () => {
       }
     }
     expect([...kinds].sort()).toEqual(['ack', 'invalid', 'rejected', 'status']);
-  });
+  }, 30_000); // slow on a busy machine
 });

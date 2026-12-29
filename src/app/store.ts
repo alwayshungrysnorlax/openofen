@@ -42,12 +42,14 @@ const programmeById = (id: ProgrammeId): Programme => {
 
 export function screenOf(s: Snapshot, now: number, doneDismissedAt: number): Screen {
   if (s.status === null) return s.link === 'connecting' ? 'connecting' : 'offline';
-  if (s.status.phase !== 'ready') return s.status.phase;
+  const { phase } = s.status;
+  if (phase !== 'ready' && phase !== 'finished') return phase;
   // "Ready" is outdated: the oven may be heating, or a stop was never confirmed.
   if (s.startPending && (!s.starting || s.link !== 'connected')) return 'unknown';
   if (s.stopUnconfirmed && s.link !== 'connected') return 'unknown';
   if (s.link !== 'connected') return s.link === 'connecting' ? 'connecting' : 'offline';
-  const showDone = s.end === 'finished' && now - s.endedAt < REBAKE_WINDOW_MS && s.endedAt > doneDismissedAt;
+  const recent = phase === 'finished' || now - s.endedAt < REBAKE_WINDOW_MS;
+  const showDone = s.end === 'finished' && recent && s.endedAt > doneDismissedAt;
   return showDone ? 'done' : 'ready';
 }
 

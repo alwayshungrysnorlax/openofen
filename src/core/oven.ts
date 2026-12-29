@@ -48,6 +48,8 @@ export interface Snapshot {
   readonly stale: boolean;
   readonly end: BakeEnd | null;
   readonly endedAt: number;
+  /** False if `endedAt` is only the moment when the app noticed. */
+  readonly endWatched: boolean;
   readonly learning: ProgrammeId | null;
   readonly learned: LearnedIndices;
 }
@@ -92,7 +94,7 @@ export function remaining(s: Snapshot, now: number): { seconds: number; estimate
 }
 
 export const canStart = (s: Snapshot): boolean =>
-  s.link === 'connected' && s.recognised && s.status?.phase === 'ready' && !s.starting && !s.stopping && !s.startPending;
+  s.link === 'connected' && s.recognised && (s.status?.phase === 'ready' || s.status?.phase === 'finished') && !s.starting && !s.stopping && !s.startPending;
 
 function sanitise(learned: LearnedIndices): LearnedIndices {
   return Object.fromEntries(
@@ -126,7 +128,7 @@ export class Oven {
     this.#trace = trace;
     this.#snapshot = {
       link: 'disconnected', status: null, receivedAt: 0, recognised: false, starting: false,
-      stopping: false, stopUnconfirmed: false, startPending: false, stale: false, end: null, endedAt: 0, learning: null,
+      stopping: false, stopUnconfirmed: false, startPending: false, stale: false, end: null, endedAt: 0, endWatched: false, learning: null,
       learned: sanitise(learned),
     };
   }
@@ -203,8 +205,13 @@ export class Oven {
     this.#cancelPoll();
     this.#set({ starting: true, learning: null });
     try {
-      const before = await this.#read(link);
+      let before = await this.#read(link);
       if (!isRecognisedStatus(before)) return 'unrecognised';
+      if (before.phase === 'finished') {
+        // Like pressing the button after the end. Only state 0x00 allows a start.
+        await link.execute({ kind: 'stop' }, maySend);
+        before = await this.#read(link);
+      }
       if (before.phase !== 'ready') return 'not-ready';
 
       await link.execute({ kind: 'select', index }, maySend);
@@ -321,16 +328,26 @@ export class Oven {
   #accept(status: OvenStatus, extra: Partial<Snapshot> = {}): void {
     const now = this.#clock.now();
     let end = this.#snapshot.end;
-    let endedAt = this.#snapshot.endedAt;
+    let { endedAt, endWatched } = this.#snapshot;
+    const watched = !this.#gap && (this.#deadline ?? now) - this.#snapshot.receivedAt <= UNWATCHED_MS;
     if (status.phase === 'ready') {
       if (this.#active || (this.#gap && this.#snapshot.startPending)) {
         const elapsed = this.#deadline !== null && now >= this.#deadline - FINISH_TOLERANCE_MS;
-        const watched = (this.#deadline ?? now) - this.#snapshot.receivedAt <= UNWATCHED_MS;
         if (this.#snapshot.stopping) end = 'stopped';
         else if (this.#gap || (!watched && (elapsed || this.#deadline === null))) end = 'unseen';
         else end = elapsed ? 'finished' : 'ended-early';
         endedAt = now;
+        endWatched = watched;
       }
+      this.#active = false;
+      this.#deadline = null;
+    } else if (status.phase === 'finished') {
+      // The oven says so itself, whether or not the app was watching.
+      if (this.#active || end !== 'finished') {
+        endWatched = this.#active && watched;
+        endedAt = now;
+      }
+      end = 'finished';
       this.#active = false;
       this.#deadline = null;
     } else {
@@ -351,7 +368,7 @@ export class Oven {
       }
     }
     this.#set({
-      ...extra, status, receivedAt: now, recognised: isRecognisedStatus(status), end, endedAt, learned, learning,
+      ...extra, status, receivedAt: now, recognised: isRecognisedStatus(status), end, endedAt, endWatched, learned, learning,
       startPending: false, stale: false,
       stopUnconfirmed: status.phase === 'ready' ? false : this.#snapshot.stopUnconfirmed,
     });

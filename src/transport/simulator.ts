@@ -36,6 +36,8 @@ export class SimulatedOven implements Transport {
   #endsAt: number | null = null;
   #paused: { at: number; leftMs: number } | null = null;
   #doorOpen = false;
+  /** Set at the end of a programme until someone touches the oven. */
+  #finished = false;
   #drop: (() => void) | null = null;
 
   constructor(clock: Clock) {
@@ -74,12 +76,14 @@ export class SimulatedOven implements Transport {
 
   selectOnOven(index: number): void {
     this.#advance();
+    this.#finished = false; // assumed
     if (this.#stateByte() === 0x00) this.#index = index;
   }
 
   openDoor(): void {
     this.#advance();
     this.#doorOpen = true;
+    this.#finished = false; // assumed
     if (this.#endsAt === null) return;
     const now = this.#clock.now();
     this.#paused = { at: now, leftMs: this.#endsAt - now };
@@ -125,7 +129,10 @@ export class SimulatedOven implements Transport {
         }
         break;
       case 'stop':
-        if (!this.faults.ignoreStop) this.#toReady();
+        if (!this.faults.ignoreStop) {
+          this.#toReady();
+          this.#finished = false; // assumed for a finished programme
+        }
         break;
       default:
         break;
@@ -135,8 +142,11 @@ export class SimulatedOven implements Transport {
 
   #advance(): void {
     const now = this.#clock.now();
-    // Assumed: state 0x00 follows right after the end and after the door timeout.
-    if (this.#endsAt !== null && now >= this.#endsAt) this.#toReady();
+    if (this.#endsAt !== null && now >= this.#endsAt) {
+      this.#toReady();
+      this.#finished = true;
+    }
+    // Assumed: state 0x00 follows after the door timeout.
     if (this.#paused !== null && now - this.#paused.at >= DOOR_ABORT_MS) this.#toReady();
   }
 
@@ -146,7 +156,7 @@ export class SimulatedOven implements Transport {
   }
 
   #stateByte(): number {
-    return this.#endsAt !== null ? 0x16 : this.#paused !== null ? 0x30 : 0x00;
+    return this.#endsAt !== null ? 0x16 : this.#paused !== null ? 0x30 : this.#finished ? 0x10 : 0x00;
   }
 
   #total(): number {
@@ -154,6 +164,7 @@ export class SimulatedOven implements Transport {
   }
 
   #remaining(): number {
+    if (this.#finished) return 0;
     const leftMs = this.#endsAt !== null ? this.#endsAt - this.#clock.now() : this.#paused?.leftMs;
     // The real oven already shows one second less in the first status after start.
     return leftMs === undefined ? this.#total() : Math.max(0, Math.ceil(leftMs / 1000) - 1);
@@ -162,7 +173,7 @@ export class SimulatedOven implements Transport {
   #statusReply(seq: number): Uint8Array {
     const bytes = new Uint8Array(38);
     const view = new DataView(bytes.buffer);
-    const active = this.#stateByte() !== 0x00;
+    const active = this.#endsAt !== null || this.#paused !== null;
     const p = 10;
     view.setUint8(0, seq);
     view.setUint8(1, 0x18);

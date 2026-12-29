@@ -30,11 +30,15 @@ test('connects, bakes a whole programme and re-bakes', async ({ page }) => {
   expect(await sent(page, START)).toBe(2);
 });
 
-test('offers re-baking for five minutes only', async ({ page }) => {
+test('stays on done while the oven says so, then offers re-baking for five minutes', async ({ page }) => {
   await connect(page);
   await startBaking(page);
   await page.clock.runFor(361_000);
   await run(page, 3000);
+  await expect(page.getByText('Halten: 1 Min nachbacken')).toBeVisible();
+  await page.clock.runFor(120_000);
+  await page.evaluate(() => { window.oven.door(true); window.oven.door(false); });
+  await run(page, 16_000);
   await expect(page.getByText('Halten: 1 Min nachbacken')).toBeVisible();
   await page.clock.runFor(300_000);
   await expect(heading(page, 'Ofen bereit')).toBeVisible();
