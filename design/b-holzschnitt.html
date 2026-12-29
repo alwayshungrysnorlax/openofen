@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Richtung B: Holzschnitt</title><link rel="stylesheet" href="shared.css">
+<style>
+@font-face{font-family:Bowlby;src:url(fonts/bowlby-one.woff2)}
+@font-face{font-family:Work;src:url(fonts/work-sans.woff2);font-weight:100 900}
+.phone{--blue:#16267a;--paper:#fff;--coral:#ff5a3c;--sun:#ffc21a;--red:#c8102e;--field:var(--blue);--on:#fff;
+ font:560 18px/1.35 Work,sans-serif;background:var(--paper);color:var(--blue)}
+.pic{position:relative;height:486px;flex:none;background:var(--field);color:var(--on)}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.pic .bar{color:var(--on)}
+.pic h2{position:absolute;left:26px;top:52px;font:560 21px/1.2 Work,sans-serif}
+.gear{position:absolute;right:16px;top:40px;width:48px;height:48px;background:none;z-index:2;display:grid;place-items:center}
+.time{position:absolute;left:0;right:0;top:86px;text-align:center;font:400 112px/1 Bowlby,Impact,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.when{position:absolute;left:0;right:0;top:204px;text-align:center;font-size:24px;font-weight:650}
+.tickets{display:flex;gap:10px;padding:20px 0 0 20px;flex:none}
+.t{flex:none;width:132px;height:132px;background:none;border:4px solid var(--blue)!important;padding:10px 12px!important;text-align:left;border-radius:3px 14px 4px 10px;display:flex;flex-direction:column}
+.t b{font:400 40px/1 Bowlby,Impact,sans-serif;margin-bottom:auto}.t span{font-size:17px;line-height:1.3;white-space:nowrap}
+.t[aria-pressed=true]{background:var(--sun)!important;transform:rotate(-2deg)}
+.foot{margin-top:auto;padding:0 20px 30px;display:grid;gap:12px;grid-template-columns:1fr auto}
+.go{height:96px;background:var(--blue)!important;color:#fff!important;border-radius:6px 20px 8px 16px;text-align:left;padding:0 18px!important;display:flex;align-items:center;gap:14px;font-weight:700!important;font-size:21px!important;line-height:1.15!important}
+.go small{display:block;font-size:16px;font-weight:560;margin-top:4px}
+.st{width:92px;height:96px;border-radius:16px 6px 18px 8px;background:none!important;border:4px solid var(--red)!important;color:var(--red)!important;font-weight:750!important;font-size:20px!important}
+.big{grid-column:1/-1;height:122px;border-radius:8px 24px 10px 20px;background:var(--red)!important;color:#fff!important;font:400 40px/1 Bowlby,Impact,sans-serif!important}
+.info{padding:24px 24px 0;font-size:20px}.info b{display:block;font:400 27px/1.15 Bowlby,Impact,sans-serif;margin-bottom:6px}
+.bake{--field:var(--coral);--on:#101b5a}.done{--field:var(--sun);--on:#16267a}
+.rays{transform-origin:195px 470px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.steam{animation:drift 5s ease-in-out infinite}@keyframes drift{50%{transform:translateY(-9px)}}
+</style></head><body>
+<header><a href="index.html">Alle Richtungen</a><h1>B: Holzschnitt</h1><p>Ein gedrucktes Plakat, drei Farben, grobe Schnitte. Jeder Zustand hat eine eigene Farbe: Blau ist bereit, Koralle bäckt, Gelb ist fertig. Man erkennt ihn quer durch die Küche.</p></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="loaf" viewBox="0 0 170 100"><path d="M5 72C1 34 38 6 86 5c49-1 82 30 79 66-1 20-22 24-80 24S7 92 5 72z" fill="var(--c)" stroke="var(--l)" stroke-width="6"/><path d="M40 57c5-17 14-28 27-35 1 14-6 28-14 38zM77 58c1-19 7-31 18-41 5 15 1 30-6 42zM114 58c-2-16 2-26 10-34 8 13 7 25 3 35z" fill="var(--k)" stroke="var(--l)" stroke-width="4" stroke-linejoin="round"/><path d="M18 74c9 4 17 5 27 6M20 65l12 4M58 84c18 2 38 2 55 0M128 80c10-1 18-3 26-7M140 69l14-6" stroke="var(--l)" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="g2" viewBox="0 0 28 28"><path d="M3 8h22M3 20h22" stroke="currentColor" stroke-width="3.6"/><path d="M15 3h6v10h-6zM6 15h6v10H6z" fill="currentColor"/></symbol>
+ <symbol id="tray" viewBox="0 0 390 60"><path d="M8 8l374-3-9 17-352 2z" fill="var(--l)"/><path d="M30 34l330-2M60 45l270-1" stroke="var(--l)" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main class="screens">
+<figure><figcaption>Bereit</figcaption><section class="phone">
+ <div class="pic" style="--l:#fff;--c:#16267a;--k:#16267a"><svg viewBox="0 0 390 486" aria-hidden="true">
+  <path d="M18 262c100-6 240-4 354 0l-2 200c-110 5-240 4-350 0z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M42 284l302-2M42 296l210-1" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <use href="#loaf" x="32" y="336" width="112" height="70"/><use href="#loaf" x="139" y="334" width="112" height="70"/><use href="#loaf" x="246" y="336" width="112" height="70"/>
+  <path d="M34 412l322-3M52 428l286-1M70 441l250-1" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="bar">07:35</div><h2>Ofen bereit</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#g2"/></svg></button><div class="time">6:30</div><p class="when">fertig um 07:42</p></div>
+ <div class="tickets"><button class="t" aria-pressed="true"><b>01</b><span>6:30 Min</span><span>Semmeln</span></button><button class="t" aria-pressed="false"><b>03</b><span>13:10 Min</span><span>Baguette</span></button><button class="t" aria-pressed="false"><b>00</b><span>6:00 Min</span><span>Croissants</span></button></div>
+ <div class="foot"><button class="go"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="#fff5" stroke-width="7"/><path d="M26 4a22 22 0 0 1 21 16" fill="none" stroke="#ffc21a" stroke-width="7"/><path d="M21 16v20l16-10z" fill="#fff"/></svg><span>Halten zum Starten</span></button><button class="st">Stopp</button></div>
+</section></figure>
+<figure><figcaption>Bäckt</figcaption><section class="phone bake">
+ <div class="pic" style="--l:#16267a;--c:#ffc21a;--k:#fff"><svg viewBox="0 0 390 486" aria-hidden="true">
+  <g class="rays" fill="#ffc21a"><path d="M195 470L-40 398l-4-52zM195 470L-30 268l14-48zM195 470L28 236l36-22zM195 470l-76-250 34-6zM195 470l-14-252 36 0zM195 470l48-254 34 8zM195 470l130-250 34 22zM195 470l216-240 22 46zM195 470l240-116 4 50z"/></g>
+  <use href="#loaf" x="-34" y="334" width="160" height="100"/><use href="#loaf" x="264" y="334" width="160" height="100"/><use href="#loaf" x="98" y="312" width="194" height="122"/>
+  <use href="#tray" x="0" y="424" width="390" height="60"/></svg>
+  <div class="bar">07:37</div><h2>Ofen bäckt: 01 Semmeln</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#g2"/></svg></button><div class="time" role="timer">4:12</div><p class="when">fertig um 07:42</p></div>
+ <p class="info"><b>Es bäckt.</b>Bleib in der Nähe. Der Ofen ist heiß.</p>
+ <svg style="margin:20px 24px 0" width="342" height="22" viewBox="0 0 342 22" role="img" aria-label="35 Prozent gebacken"><path d="M3 11h336" stroke="#16267a" stroke-width="5"/><path d="M3 11h118" stroke="#ff5a3c" stroke-width="18"/><path d="M121 0v22" stroke="#16267a" stroke-width="6"/></svg>
+ <div class="foot"><button class="big">Stopp</button></div>
+</section></figure>
+<figure><figcaption>Fertig</figcaption><section class="phone done">
+ <div class="pic" style="--l:#16267a;--c:#ff5a3c;--k:#ffc21a"><svg viewBox="0 0 390 486" aria-hidden="true">
+  <path d="M46 262h344v224H0z" fill="#fff"/><path d="M0 238l46 24L4 486H0z" fill="#16267a"/><path d="M14 268l16 9M10 300l17 6M7 334l17 4M5 368l14 2" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M46 262h344" stroke="#16267a" stroke-width="6"/>
+  <g class="steam" fill="none" stroke="#16267a" stroke-width="7" stroke-linecap="round"><path d="M112 322c-15-13 13-22 0-38"/><path d="M206 312c-15-13 13-20 0-34"/><path d="M302 322c-15-13 13-22 0-38"/></g>
+  <use href="#loaf" x="24" y="336" width="150" height="94"/><use href="#loaf" x="238" y="336" width="150" height="94"/><use href="#loaf" x="112" y="322" width="184" height="114"/><use href="#tray" x="14" y="424" width="376" height="58"/></svg>
+  <div class="bar">07:42</div><h2>01 Semmeln</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#g2"/></svg></button><div class="time" style="font-size:80px;top:100px">Fertig!</div><p class="when">seit 07:42</p></div>
+ <p class="info"><b>Vorsicht, heiß!</b>Ofen, Scheibe und Blech sind heiß. Nimm Topflappen.</p>
+ <div class="foot"><button class="go"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="#fff5" stroke-width="7"/><text x="26" y="33" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">+1</text></svg><span>Halten: 1 Min nachbacken<small>noch 4:48 möglich</small></span></button><button class="st">Stopp</button></div>
+</section></figure>
+</main></body></html>

@@ -1,0 +1,41 @@
+@font-face { font-family: Barlow; src: url(./fonts/barlow-500.woff2) format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: Barlow; src: url(./fonts/barlow-700.woff2) format('woff2'); font-weight: 700; font-display: block; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Enamel body: the light theme is the kitchen by day, the dark one by night. */
+  --enamel: light-dark(#1b4a49, #0f2322);
+  --enamel-lit: light-dark(#275c5a, #17312f);
+  --enamel-deep: light-dark(#123433, #0a1817);
+  --edge: light-dark(#3b6d6a, #2a4a48);
+  --groove: light-dark(#0a2625, #050d0d);
+  --on-enamel: light-dark(#f1f4f0, #dfe5e1);
+
+  --plate: light-dark(#eceeea, #cdd3ce);
+  --on-plate: #122c2b;
+  --brass: light-dark(#e3b04b, #d3a040);
+  --metal: #c9d2ce;
+  --metal-shade: #7d8b87;
+
+  --stop: #b8231c;
+  --stop-shade: #7f130e;
+  --on-stop: #fff;
+
+  --sheet: light-dark(#f3f5f1, #17302f);
+  --on-sheet: light-dark(#122c2b, #e6ebe7);
+  --sheet-line: light-dark(#5f7a77, #7f9a97);
+  --danger: light-dark(#a01b15, #ff9d94);
+
+  /* Dough, from raw to baked */
+  --crust-raw: #dcc598; --crust-baked: #b96d26;
+  --shade-raw: #b3966a; --shade-baked: #743711;
+  --shine-raw: #ecdcb8; --shine-baked: #d99a4c;
+  --cut-raw: #f3e5c4; --cut-baked: #ecc27c;
+
+  --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --side: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

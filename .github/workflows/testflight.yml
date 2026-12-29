@@ -1,0 +1,99 @@
+# Builds the iPhone app and uploads it to TestFlight. Never runs by itself: the owner starts it by hand.
+# Needs the secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and the variable APPLE_TEAM_ID, see docs/RELEASE.md.
+name: Upload to TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      internal-only:
+        description: Only for internal testers. Such a build can never go to the App Store.
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run e2e
+
+  # Runs the code of all npm packages, so it must never see the Apple key.
+  archive:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci
+      - run: npx vite build --mode native
+      - run: npx cap sync ios
+      - name: Archive, unsigned
+        working-directory: native/ios/App
+        run: >-
+          xcodebuild archive -project App.xcodeproj -scheme App -configuration Release
+          -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/OpenOfen.xcarchive"
+          MARKETING_VERSION="$(node -p "require('../../../package.json').version")"
+          CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          CODE_SIGNING_ALLOWED=NO
+      # tar keeps permissions and links, which the artifact upload would lose.
+      - run: tar -czf "$RUNNER_TEMP/OpenOfen.tar.gz" -C "$RUNNER_TEMP" OpenOfen.xcarchive
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OpenOfen-archive
+          path: ${{ runner.temp }}/OpenOfen.tar.gz
+          retention-days: 1
+
+  # Sees the Apple key: no checkout, no npm, nothing but Apple's own tools.
+  upload:
+    needs: archive
+    runs-on: macos-26
+    timeout-minutes: 20
+    environment: testflight
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: OpenOfen-archive
+          path: ${{ runner.temp }}
+      - run: tar -xzf "$RUNNER_TEMP/OpenOfen.tar.gz" -C "$RUNNER_TEMP"
+      - name: Sign with Apple's cloud certificate and upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          INTERNAL_ONLY: ${{ inputs.internal-only }}
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/asc.p8"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$ASC_KEY_P8" > "$key"
+          options="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$options"
+          plutil -insert method -string app-store-connect "$options"
+          plutil -insert destination -string upload "$options"
+          plutil -insert signingStyle -string automatic "$options"
+          plutil -insert teamID -string "$APPLE_TEAM_ID" "$options"
+          plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
+          plutil -insert testFlightInternalTestingOnly -bool "$INTERNAL_ONLY" "$options"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/OpenOfen.xcarchive" \
+            -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" -allowProvisioningUpdates \
+            -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"

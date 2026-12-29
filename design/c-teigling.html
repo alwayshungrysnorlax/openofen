@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Richtung C: Der Teigling</title><link rel="stylesheet" href="shared.css">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2);font-weight:100 900}
+.phone{font:430 18px/1.35 Outfit,sans-serif;color:var(--ink);background:var(--room)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.phone>*:not(.scene){position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 14px 0 28px;height:52px;flex:none}
+.top h2{font-size:21px;font-weight:560}
+.gear{width:48px;height:48px;background:none;display:grid;place-items:center}
+.clock{position:absolute!important;left:0;right:0;top:246px;text-align:center;color:var(--on)}
+.time{font-size:126px;font-weight:640;line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.clock p{font-size:24px;font-weight:520;margin-top:6px}
+.low{margin-top:auto;padding:0 20px 30px;flex:none}
+.row{display:flex;gap:12px;margin:0 -20px 26px 0;align-items:end}
+.b{flex:none;width:112px;background:none;padding:0;text-align:center;font-size:17px!important;line-height:1.25!important}
+.b .dough{display:grid;place-items:center;margin:0 auto 8px;background:#5b6a72;color:#fff;font-size:30px;font-weight:640;border-radius:50% 50% 46% 46%/58% 58% 42% 42%}
+.b[aria-pressed=true] .dough{background:#f4dfb2;color:#2a1c0c;box-shadow:0 0 0 5px #1f2b31,0 0 0 9px #f4dfb2}
+.b span{display:block}
+.act{display:flex;gap:12px}
+.hold{flex:1;height:92px;border-radius:46px;background:var(--btn)!important;color:var(--btnink)!important;font-size:22px!important;font-weight:620!important;position:relative;overflow:hidden;line-height:1.15!important;padding:0 18px!important}
+.hold::before{content:"";position:absolute;inset:0 76% 0 0;background:#0001}
+.hold small{display:block;font-size:16px;font-weight:480;margin-top:4px}
+.stop{width:92px;height:92px;border-radius:50%!important;background:none!important;box-shadow:inset 0 0 0 4px var(--stopc);color:var(--stopc)!important;font-size:20px!important;font-weight:650!important;padding:0}
+.stopL{width:100%;height:118px;border-radius:59px;background:#c4161c!important;color:#fff!important;font-size:38px!important;font-weight:680!important;box-shadow:0 0 0 5px #fff}
+.msg{font-size:21px;margin:0 8px 26px!important;line-height:1.35}.msg b{display:block;font-size:29px;font-weight:640;line-height:1.2}
+.cold{--room:#1f2b31;--ink:#eef3f4;--on:#2a1c0c;--btn:#f4dfb2;--btnink:#2a1c0c;--stopc:#ff9a90}
+.bake{--room:#a5300b;--ink:#fff;--on:#2a1305}
+.done{--room:#ffd98a;--ink:#37190a;--on:#fff;--btn:#37190a;--btnink:#fff;--stopc:#ab1017}
+.done .hold::before{background:#fff2}
+.breathe{transform-origin:195px 480px;animation:br 5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.018,1.03)}}
+.heat{animation:he 3.4s ease-in-out infinite}@keyframes he{50%{opacity:.7}}
+.steam path{animation:up 5s ease-in-out infinite}.steam path:nth-child(2){animation-delay:-2s}.steam path:nth-child(3){animation-delay:-3.4s}@keyframes up{0%{transform:translateY(20px);opacity:0}50%{opacity:.9}100%{transform:translateY(-26px);opacity:0}}
+</style></head><body>
+<header><a href="index.html">Alle Richtungen</a><h1>C: Der Teigling</h1><p>Kein gezeichnetes Gerät: Der ganze Bildschirm ist der Innenraum, darin ein einziger großer Teigling. Er trägt die Uhr, geht auf, wird braun und bricht am Ende auf. Die Programme sind Teiglinge, je größer, desto länger.</p></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="rh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2408"/><stop offset=".58" stop-color="#f0701c"/><stop offset=".72" stop-color="#b93a0d"/><stop offset="1" stop-color="#7d1f07"/></linearGradient>
+ <linearGradient id="d0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faecca"/><stop offset="1" stop-color="#e6cb97"/></linearGradient>
+ <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a04a"/><stop offset="1" stop-color="#f7d79a"/></linearGradient>
+ <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7500f"/><stop offset="1" stop-color="#8a3d0c"/></linearGradient>
+ <symbol id="g3" viewBox="0 0 28 28"><circle cx="5" cy="14" r="3" fill="currentColor"/><circle cx="14" cy="14" r="3" fill="currentColor"/><circle cx="23" cy="14" r="3" fill="currentColor"/></symbol>
+</defs></svg>
+<main class="screens">
+<figure><figcaption>Bereit</figcaption><section class="phone cold">
+ <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><path d="M0 478h390v366H0z" fill="#182227"/><path d="M0 120h390M0 132h390" stroke="#2c3b42" stroke-width="5"/><ellipse cx="195" cy="484" rx="170" ry="15" fill="#0e1518"/><g class="breathe"><path d="M34 408c0-104 66-176 161-176s161 72 161 176c0 58-50 76-161 76S34 466 34 408z" fill="url(#d0)"/><path d="M70 352c14-46 46-78 88-90" stroke="#fffaf0" stroke-width="13" stroke-linecap="round" fill="none"/></g></svg>
+ <div class="bar">07:35</div><div class="top"><h2>Ofen bereit</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#g3"/></svg></button></div>
+ <div class="clock" style="top:300px"><div class="time">6:30</div><p>fertig um 07:42</p></div>
+ <div class="low"><div class="row"><button class="b" aria-pressed="true"><i class="dough" style="width:86px;height:70px;font-style:normal">01</i><span>Semmeln</span><span>6:30</span></button><button class="b" aria-pressed="false"><i class="dough" style="width:104px;height:84px;font-style:normal">03</i><span>Baguette</span><span>13:10</span></button><button class="b" aria-pressed="false"><i class="dough" style="width:80px;height:65px;font-style:normal">00</i><span>Croissants</span><span>6:00</span></button><button class="b" aria-pressed="false"><i class="dough" style="width:110px;height:92px;font-style:normal">04</i><span>Brot</span><span>19:30</span></button></div>
+ <div class="act"><button class="hold">Halten zum Starten</button><button class="stop">Stopp</button></div></div>
+</section></figure>
+<figure><figcaption>Bäckt</figcaption><section class="phone bake">
+ <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h390v844H0z" fill="url(#rh)"/><g class="heat"><path d="M0 114h390" stroke="#ffc65a" stroke-width="9"/><path d="M0 134h390" stroke="#ff9a35" stroke-width="7"/></g><path d="M0 494h390v350H0z" fill="#7d1f07"/><path class="heat" d="M0 496h390" stroke="#ffb443" stroke-width="7"/><ellipse cx="195" cy="497" rx="184" ry="14" fill="#4d1204"/><g class="breathe"><path d="M16 410c0-122 74-212 179-212s179 90 179 212c0 66-56 86-179 86S16 476 16 410z" fill="url(#d1)"/><path d="M54 346c16-56 52-96 100-110" stroke="#ffd796" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M182 222c34 6 62 22 82 46" stroke="#c97422" stroke-width="7" stroke-linecap="round" fill="none"/></g></svg>
+ <div class="bar">07:37</div><div class="top"><h2>Ofen bäckt: 01 Semmeln</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#g3"/></svg></button></div>
+ <div class="clock" style="top:296px"><div class="time" role="timer" style="font-size:138px">4:12</div><p>fertig um 07:42</p></div>
+ <div class="low"><p class="msg"><b>Er geht auf.</b>Bleib in der Nähe. Der Ofen ist heiß.</p><button class="stopL">Stopp</button></div>
+</section></figure>
+<figure><figcaption>Fertig</figcaption><section class="phone done">
+ <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h390v506H0z" fill="#fff3cf"/><path d="M0 0h20L7 506H0z" fill="#37190a"/><path d="M20 0h16L20 506H7z" fill="#ffd98a"/><path d="M0 506h390v338H0z" fill="#ffd98a"/><ellipse cx="195" cy="508" rx="188" ry="14" fill="#d79a3c"/>
+ <g class="steam" fill="none" stroke="#e9b85a" stroke-width="10" stroke-linecap="round"><path d="M128 182c-20-18 18-30 0-54"/><path d="M200 166c-20-18 18-30 0-54"/><path d="M272 182c-20-18 18-30 0-54"/></g>
+ <path d="M12 418c0-126 78-216 183-216s183 90 183 216c0 68-56 88-183 88S12 486 12 418z" fill="url(#d2)"/><path d="M100 262c42-46 136-54 194-6-30 34-152 42-194 6z" fill="#fbe3ad"/><path d="M118 262c40-26 112-30 154-6" stroke="#e0b264" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M44 378c4-34 16-62 34-86" stroke="#d98a35" stroke-width="13" stroke-linecap="round" fill="none"/></svg>
+ <div class="bar">07:42</div><div class="top"><h2>01 Semmeln</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#g3"/></svg></button></div>
+ <div class="clock" style="top:314px"><div class="time" style="font-size:104px">Fertig!</div><p>seit 07:42</p></div>
+ <div class="low"><p class="msg"><b>Vorsicht, heiß</b>Ofen, Scheibe und Blech sind heiß. Nimm Topflappen.</p><div class="act"><button class="hold">Halten: 1 Min nachbacken<small>noch 4:48 möglich</small></button><button class="stop">Stopp</button></div></div>
+</section></figure>
+</main></body></html>

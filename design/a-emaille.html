@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Richtung A: Emailofen</title><link rel="stylesheet" href="shared.css">
+<style>
+@font-face{font-family:Barlow;src:url(fonts/barlow-500.woff2);font-weight:500}
+@font-face{font-family:Barlow;src:url(fonts/barlow-700.woff2);font-weight:700}
+.phone{--enamel:#1b4a49;--deep:#123433;--lip:#3b6d6a;--plate:#eceeea;--ink:#122c2b;--red:#b8231c;
+ font:500 18px/1.3 Barlow,"Arial Narrow",sans-serif;color:var(--plate);
+ background:radial-gradient(120% 50% at 25% 0,#275c5a,transparent 70%),var(--enamel)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 12px 6px 24px;height:54px;flex:none;position:relative;z-index:2}
+.top h2{font-size:22px;font-weight:700;display:flex;gap:10px;align-items:center}
+.top h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lamp,#a9d8b0);box-shadow:0 0 0 3px #0004}
+.gear{width:48px;height:48px;background:none;display:grid;place-items:center}
+.window{position:relative;margin:0 16px;height:374px;flex:none;border-radius:20px;background:#0c1413;padding:9px;
+ box-shadow:0 0 0 2px #c9d2ce,0 0 0 3px #7d8b87,0 0 0 4px #0a2625,0 9px 0 6px #0a262566}
+.door{position:absolute;inset:9px;border-radius:12px;overflow:hidden}
+.door>svg{width:100%;height:100%}
+.read{position:absolute;inset:26px 0 auto;text-align:center;color:#fff}
+.time{font-weight:700;font-size:136px;line-height:.92;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.read p{font-size:25px;font-weight:500}
+.handle{height:13px;margin:18px 44px 0;border-radius:7px;flex:none;background:linear-gradient(#fff,#cfd8d5 35%,#84928e 70%,#5e6b68);box-shadow:0 7px 0 -1px #0a262566}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:20px 16px 0;flex:none}
+.plate{height:60px;border-radius:9px;background:var(--plate);color:var(--ink)!important;padding:0;line-height:1;box-shadow:0 3px 0 #0a262588}
+.plate b,.plate span{line-height:1}
+.plate b{display:block;font-size:27px;font-weight:700}.plate span{display:block;font-size:17px;margin-top:3px;font-variant-numeric:tabular-nums}
+.plate[aria-pressed=true]{background:#e3b04b;box-shadow:0 0 0 3px var(--enamel),0 0 0 5px #e3b04b}
+.base{margin-top:auto;background:var(--deep);border-top:3px solid var(--lip);height:176px;display:flex;align-items:center;justify-content:center;gap:18px;padding:0 20px 18px;position:relative}
+.knob{width:126px;height:126px;border-radius:50%!important;flex:none;padding:0;background:none;position:relative}
+.knob svg{width:100%;height:100%}
+.say{font-size:24px;line-height:1.12;font-weight:700;flex:1}.say small{display:block;font-size:17px;font-weight:500;line-height:1.3;margin-top:5px}
+.stopS{width:76px;height:76px;border-radius:50%!important;background:var(--red)!important;color:#fff!important;font-weight:700!important;font-size:19px!important;box-shadow:0 0 0 4px #0a2625,0 0 0 6px #7d8b87,inset 0 -6px 0 #7f130e;flex:none;padding:0}
+.stopL{width:100%;height:112px;border-radius:30px;background:var(--red)!important;color:#fff!important;font-weight:700!important;font-size:42px!important;box-shadow:0 0 0 4px #0a2625,0 0 0 6px #7d8b87,inset 0 -9px 0 #7f130e}
+.info{padding:26px 26px 0;font-size:22px;line-height:1.32}.info b{font-size:28px;display:block;line-height:1.2}
+.track{height:14px;border-radius:8px;background:#0a2625;margin:18px 26px 0;padding:3px}.track i{display:block;height:8px;border-radius:5px;background:#e3b04b}
+/* states */
+.rod{stroke:var(--rod);animation:var(--glow,none)}.cold{--rod:#33403d;--crust:#dcc598;--shade:#b3966a;--light:#ecdcb8;--cut:#f3e5c4}
+.bake{--rod:#ffb03a;--glow:pulse 3s ease-in-out infinite;--lamp:#e3b04b;--crust:#cf8c3f;--shade:#91501f;--light:#e4b069;--cut:#efcf98}
+.done{--rod:#8a3d1c;--lamp:#fff2b0;--crust:#b96d26;--shade:#743711;--light:#d99a4c;--cut:#ecc27c}
+.tilt .window{perspective:760px}.tilt .door{transform:rotateX(-13deg);transform-origin:50% 100%;box-shadow:0 0 0 4px #c9d2ce}
+.done .window{perspective:760px;background:linear-gradient(#fff3bd,#ffcf58 22%,#7b3a10 60%)}
+.done .door{transform:rotateX(-13deg);transform-origin:50% 100%;box-shadow:0 0 0 5px #c9d2ce,0 -6px 22px 4px #ffe08a}
+.steam path{animation:rise 4s linear infinite}.steam path+path{animation-delay:-1.6s}
+@keyframes pulse{50%{opacity:.72}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}40%{opacity:.75}to{transform:translateY(-30px);opacity:0}}
+</style></head><body>
+<header><a href="index.html">Alle Richtungen</a><h1>A: Emailofen</h1><p>Das Telefon ist ein Küchengerät zum Anfassen: dunkles Email, schmaler Metallrahmen, ein runder Taster. Alle acht Programme sind ohne Wischen erreichbar. Am Ende kippt die Ofentür auf.</p></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1a0a"/><stop offset=".55" stop-color="#96300c"/><stop offset="1" stop-color="#e2661a"/></linearGradient>
+ <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3d12"/><stop offset="1" stop-color="#c4761f"/></linearGradient>
+ <linearGradient id="off" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a19"/><stop offset="1" stop-color="#20302d"/></linearGradient>
+ <clipPath id="rc"><path d="M2 50C2 18 28 2 62 2s60 16 60 48c0 13-13 17-60 17S2 63 2 50z"/></clipPath>
+ <symbol id="roll" viewBox="0 0 124 70"><path d="M2 50C2 18 28 2 62 2s60 16 60 48c0 13-13 17-60 17S2 63 2 50z" fill="var(--crust)"/><g clip-path="url(#rc)"><path d="M0 52c30 12 86 14 124-14v34H0z" fill="var(--shade)"/><path d="M12 34C18 16 34 8 52 7" stroke="var(--light)" stroke-width="5" stroke-linecap="round" fill="none"/></g><path d="M34 40c3-12 10-20 19-24M60 42c0-12 4-21 11-27M86 41c-1-10 1-17 6-22" stroke="var(--cut)" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="oven" viewBox="0 0 340 348"><path d="M0 0h340v348H0z" fill="var(--bg)"/><path d="M0 0l38 40v218L0 348zM340 0l-38 40v218l38 90z" fill="#0003"/><path d="M38 258h264l38 90H0z" fill="#0000002e"/>
+  <path class="rod" d="M40 16h240a9 9 0 0 1 0 18H60" fill="none" stroke-width="7" stroke-linecap="round"/><path class="rod" d="M34 330h272" fill="none" stroke-width="8" stroke-linecap="round"/>
+  <path d="M8 296h324M20 296v10M66 296v10M112 296v10M158 296v10M204 296v10M250 296v10M296 296v10" stroke="#aab4b0" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="gear" viewBox="0 0 28 28"><path d="M3 8h13M22 8h3M3 20h3M12 20h13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="9" cy="20" r="3.4" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+ <symbol id="knob" viewBox="0 0 126 126"><circle cx="63" cy="63" r="60" fill="#0a2625"/><circle cx="63" cy="63" r="55" fill="none" stroke="#4d9a90" stroke-width="5"/><path d="M63 8a55 55 0 0 1 52 37" fill="none" stroke="#e3b04b" stroke-width="7" stroke-linecap="round"/><circle cx="63" cy="65" r="44" fill="#82908c"/><circle cx="63" cy="61" r="44" fill="#f3f6f1"/><path d="M27 76a40 40 0 0 0 72 0 44 44 0 0 1-72 0z" fill="#c9d2ce"/></symbol>
+</defs></svg>
+<main class="screens">
+<figure><figcaption>Bereit</figcaption><section class="phone cold" style="--bg:url(#off)">
+ <div class="bar">07:35</div><div class="top"><h2>Ofen bereit</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#gear"/></svg></button></div>
+ <div class="window"><div class="door"><svg viewBox="0 0 340 348" preserveAspectRatio="none" aria-hidden="true"><use href="#oven"/><g><use href="#roll" x="14" y="238" width="102" height="58"/><use href="#roll" x="119" y="238" width="102" height="58"/><use href="#roll" x="224" y="238" width="102" height="58"/></g><path d="M0 0h96L0 170z" fill="#fff" opacity=".05"/></svg><div class="read"><div class="time">6:30</div><p>fertig um 07:42</p></div></div></div>
+ <div class="handle"></div>
+ <div class="plates"><button class="plate" aria-pressed="false"><b>00</b><span>6:00</span></button><button class="plate" aria-pressed="true"><b>01</b><span>6:30</span></button><button class="plate" aria-pressed="false"><b>02</b><span>8:30</span></button><button class="plate" aria-pressed="false"><b>03</b><span>13:10</span></button><button class="plate" aria-pressed="false"><b>04</b><span>19:30</span></button><button class="plate" aria-pressed="false"><b>06</b><span>27:00</span></button><button class="plate" aria-pressed="false"><b>07</b><span>45:00</span></button><button class="plate" aria-pressed="false"><b>12</b><span>12:30</span></button></div>
+ <div class="base"><button class="knob" aria-label="Halten zum Starten"><svg><use href="#knob"/><path d="M52 42v38l32-19z" fill="#10302e"/></svg></button><p class="say">Halten zum Starten<small>Programm 01</small></p><button class="stopS">Stopp</button></div>
+</section></figure>
+<figure><figcaption>Bäckt</figcaption><section class="phone bake" style="--bg:url(#hot)">
+ <div class="bar">07:37</div><div class="top"><h2>Ofen bäckt</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#gear"/></svg></button></div>
+ <div class="window"><div class="door"><svg viewBox="0 0 340 348" preserveAspectRatio="none" aria-hidden="true"><use href="#oven"/><use href="#roll" x="12" y="234" width="106" height="62"/><use href="#roll" x="117" y="234" width="106" height="62"/><use href="#roll" x="222" y="234" width="106" height="62"/><path d="M0 0h96L0 170z" fill="#fff" opacity=".07"/></svg><div class="read" role="timer"><div class="time">4:12</div><p>fertig um 07:42</p></div></div></div>
+ <div class="handle"></div>
+ <p class="info"><b>Programm 01</b>Bleib in der Nähe. Der Ofen ist heiß.</p><div class="track"><i style="width:35%"></i></div>
+ <div class="base"><button class="stopL">Stopp</button></div>
+</section></figure>
+<figure><figcaption>Angehalten</figcaption><section class="phone bake tilt" style="--bg:url(#off);--rod:#7a4326;--glow:none">
+ <div class="bar">07:38</div><div class="top"><h2>Ofen angehalten</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#gear"/></svg></button></div>
+ <div class="window"><div class="door"><svg viewBox="0 0 340 348" preserveAspectRatio="none" aria-hidden="true"><use href="#oven"/><use href="#roll" x="12" y="234" width="106" height="62"/><use href="#roll" x="117" y="234" width="106" height="62"/><use href="#roll" x="222" y="234" width="106" height="62"/></svg><div class="read" role="timer"><div class="time">3:20</div><p>Zeit steht</p></div></div></div>
+ <div class="handle"></div>
+ <p class="info"><b>Tür offen?</b>Tür schließen, dann am Ofen auf Start drücken. Nach 30 Sekunden bricht er ab.</p>
+ <div class="base"><button class="stopL">Stopp</button></div>
+</section></figure>
+<figure><figcaption>Fertig</figcaption><section class="phone done" style="--bg:url(#lit)">
+ <div class="bar">07:42</div><div class="top"><h2>Programm 01</h2><button class="gear" aria-label="Einstellungen"><svg width="28" height="28"><use href="#gear"/></svg></button></div>
+ <div class="window"><div class="door"><svg viewBox="0 0 340 348" preserveAspectRatio="none" aria-hidden="true"><use href="#oven"/><use href="#roll" x="10" y="232" width="108" height="64"/><use href="#roll" x="116" y="232" width="108" height="64"/><use href="#roll" x="222" y="232" width="108" height="64"/><g class="steam" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"><path d="M62 222c-12-14 12-24 0-42"/><path d="M172 222c-12-14 12-24 0-42"/><path d="M278 222c-12-14 12-24 0-42"/></g></svg><div class="read"><div class="time" style="font-size:104px">Fertig</div><p>seit 07:42</p></div></div></div>
+ <div class="handle"></div>
+ <p class="info"><b>Vorsicht, heiß</b>Ofen, Scheibe und Blech sind heiß. Nimm Topflappen.</p>
+ <div class="base"><button class="knob" aria-label="Halten für 1 Minute Nachbacken"><svg><use href="#knob"/><text x="63" y="75" text-anchor="middle" font-size="40" font-weight="700" fill="#10302e">+1</text></svg></button><p class="say" style="font-size:21px">Halten: 1 Min nachbacken<small>noch 4:48</small></p><button class="stopS">Stopp</button></div>
+</section></figure>
+</main></body></html>
