@@ -73,7 +73,7 @@ The other bytes are unknown.
 
 ## Not verified on hardware yet
 
-- How state `10` ends. The app sends stop before the next start and goes on only if the state is `00` then
+- How state `10` ends by itself. Stop ends it: on 2026-12-30 a re-bake right after the end worked on the real oven, and the app starts only after stop led to `00`
 - What the state byte really says when the door is opened, and after it was open for more than 30 seconds
 - Reconnecting while baking
 - `seq` after 255. The code assumes that it wraps to 0

@@ -23,4 +23,8 @@ Date: ____ · Build: ____ · Phone/browser: ____ · Oven firmware (if shown): __
 | 15 | VoiceOver/TalkBack: choose, start, stop | Start through a confirmation, stop with one action | |
 | 16 | Press Start/Stop on the oven while the app is connected | App follows at the next poll | |
 
+## Results so far
+
+- 2026-12-30, iPhone, TestFlight 0.1.0 (2): the owner reports that connecting, stop, re-bake right after the end, the notification on the locked phone, the open door and walking out of range all worked. No log or state bytes were noted. The other rows are open.
+
 Attach the redacted log and transfer new findings to `PROTOCOL.md`, new frames to `tests/fixtures/`.
