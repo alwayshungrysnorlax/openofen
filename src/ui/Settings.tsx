@@ -101,7 +101,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           <p>{t('about.support', { email: SUPPORT_EMAIL })}</p>
           <p>{t('about.version', { version: __APP_VERSION__ })}</p>
         </More>
-        <More title={t('about.imprint')}><p>{t('about.imprintPending')}</p></More>
+        <More title={t('about.imprint')}><p>{t('about.imprintText', { email: SUPPORT_EMAIL })}</p></More>
         <More title={t('about.licences')} onOpen={() => { if (licences === null) void loadLicences(); }}>
           <pre tabIndex={0} aria-label={t('about.licences')}>{licences ?? t('about.licencesLoading')}</pre>
         </More>

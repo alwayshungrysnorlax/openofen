@@ -12,9 +12,10 @@ Outline. The workflows are added in milestone 3. **Nothing is pushed, published 
 
 ## Before the first public release
 
-- [ ] Imprint details, GitHub organisation, funding account
+- [ ] Funding account
 - [ ] App id `app.openofen` (`capacitor.config.ts`, Android, iOS): final decision, it can never be changed after the first store upload
-- [ ] Imprint text in `src/i18n/*.json` (`about.imprintPending`)
+- [x] Imprint text in `src/i18n/*.json` (`about.imprintText`)
+- [ ] The operator on s0urced.com and the seller name at Apple match the imprint
 - [ ] Trademark check of the name
 - [ ] Repository settings: protected `main` and tags, required CI checks, private vulnerability reporting, secret scanning
 - [ ] `notes/`, Bluetooth logs and the old app are not in the history

@@ -150,7 +150,7 @@
   "about.privacyLink": "Open the privacy policy in the browser",
   "about.support": "Questions or problems? Write to {email}.",
   "about.imprint": "Imprint",
-  "about.imprintPending": "Will be added before publication.",
+  "about.imprintText": "s0urced, Robert Velik, Zug, Switzerland. Contact: {email}",
   "about.licences": "Licences",
   "about.licencesLoading": "Loading …"
 }

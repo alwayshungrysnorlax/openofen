@@ -37,6 +37,8 @@ test('has a strict policy, the disclaimer and all licences', async ({ page }) =>
   const policy = page.getByRole('link', { name: 'Datenschutzerklärung' });
   await expect(policy).toHaveAttribute('href', 'https://s0urced.com/de/privacy/#openofen');
   await expect(policy).toHaveAttribute('rel', 'noopener noreferrer');
+  await page.getByText('Impressum').click();
+  await expect(page.getByText('s0urced, Robert Velik, Zug, Schweiz. Kontakt: support@s0urced.com')).toBeVisible();
   await page.getByText('Lizenzen').click();
   const licences = page.getByLabel('Lizenzen');
   for (const name of ['preact', '@capacitor-community/bluetooth-le', 'Barlow']) await expect(licences).toContainText(name);
