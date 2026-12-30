@@ -33,6 +33,9 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Refuse a store build with an unfinished imprint
+        if: ${{ !inputs.internal-only }}
+        run: "! grep -rn imprintPending src/i18n"
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

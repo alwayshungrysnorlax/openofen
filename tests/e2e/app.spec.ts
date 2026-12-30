@@ -34,6 +34,9 @@ test('has a strict policy, the disclaimer and all licences', async ({ page }) =>
   await page.getByRole('button', { name: 'Einstellungen' }).click();
   await page.getByText('Über OpenOfen').click();
   await expect(page.getByText('Kein Produkt des Herstellers')).toBeVisible();
+  const policy = page.getByRole('link', { name: 'Datenschutzerklärung' });
+  await expect(policy).toHaveAttribute('href', 'https://s0urced.com/de/privacy/#openofen');
+  await expect(policy).toHaveAttribute('rel', 'noopener noreferrer');
   await page.getByText('Lizenzen').click();
   const licences = page.getByLabel('Lizenzen');
   for (const name of ['preact', '@capacitor-community/bluetooth-le', 'Barlow']) await expect(licences).toContainText(name);

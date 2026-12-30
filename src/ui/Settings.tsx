@@ -4,6 +4,7 @@ import { requestNotifications } from '../app/effects';
 import type { Settings as SettingsData } from '../app/settings';
 import type { MessageKey } from '../i18n';
 import { useUi } from './context';
+import { privacyPolicy, SUPPORT_EMAIL } from './publisher';
 import { StopButton } from './StopButton';
 
 function Choice<K extends 'language' | 'theme'>({ name, options }: { name: K; options: readonly (readonly [SettingsData[K], string])[] }) {
@@ -96,6 +97,8 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         </More>
         <More title={t('about.title')}>
           <p>{t('disclaimer')}</p><p>{t('about.risk')}</p><p>{t('about.privacy')}</p>
+          <p><a href={privacyPolicy(settings.language)} target="_blank" rel="noopener noreferrer">{t('about.privacyLink')}</a></p>
+          <p>{t('about.support', { email: SUPPORT_EMAIL })}</p>
           <p>{t('about.version', { version: __APP_VERSION__ })}</p>
         </More>
         <More title={t('about.imprint')}><p>{t('about.imprintPending')}</p></More>

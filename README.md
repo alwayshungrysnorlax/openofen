@@ -4,7 +4,7 @@
 
 > Inoffizielle App für den Backofen BZO 3.0. Kein Produkt des Herstellers, keine Verbindung zu ihm.
 
-**Stand:** in Entwicklung. Die Android-App wurde an einem echten Ofen getestet, die iPhone-App noch nicht. Es gibt noch keine Downloads.
+**Stand:** in Entwicklung. Android- und iPhone-App wurden an einem echten Ofen getestet. Es gibt noch keine Downloads.
 
 - **Welche Öfen?** Der BZO 3.0. Der BZO-A07 hat laut Anleitung kein Bluetooth und geht deshalb nicht. Andere Modelle sind unbekannt.
 - **Welche Geräte?** Android ab Version 8, iPhone ab iOS 16.4, am Computer Chrome oder Edge. Safari und Firefox können kein Bluetooth.

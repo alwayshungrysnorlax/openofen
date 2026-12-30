@@ -147,6 +147,8 @@
   "about.version": "Version {version}",
   "about.risk": "Use at your own risk. Stay with the oven while it is running. The button on the oven and the mains plug always come first.",
   "about.privacy": "No data leaves this device. No account, no ads, no tracking.",
+  "about.privacyLink": "Open the privacy policy in the browser",
+  "about.support": "Questions or problems? Write to {email}.",
   "about.imprint": "Imprint",
   "about.imprintPending": "Will be added before publication.",
   "about.licences": "Licences",

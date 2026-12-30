@@ -205,3 +205,5 @@ main { flex: 1; }
   [data-steam='true'] .steam path { opacity: .45; }
 }
 @media (forced-colors: active) { .programme:has(:checked) { outline: 4px solid Highlight; } .stop, .plate { border: 2px solid; } }
+
+.sheet a { display: inline-block; padding-block: 12px; color: inherit; }

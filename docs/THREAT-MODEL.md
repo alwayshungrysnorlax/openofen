@@ -19,6 +19,7 @@ Status: tested on a real oven with Android, iPhone not built yet. "Planned" item
 | Malicious web page | Starts the oven through a link, frame or script | No URL parameter or message starts anything. Web Bluetooth needs a user gesture and the browser's device picker | done by design |
 | Malicious web page | Clickjacking: embeds the web app in an invisible frame | A CSP in a `meta` tag cannot forbid framing, and GitHub Pages cannot send headers. The app therefore refuses to run inside a frame | done, checked in e2e |
 | Script injection | Runs code in the app | Strict CSP without `unsafe-inline`, no remote code or fonts, no HTML from data | done, checked in e2e |
+| Link to the privacy policy | The only address in the app. Opens in the browser of the phone after a tap, with `noopener noreferrer`; the page cannot reach the app | done, checked in e2e |
 | Another app on the phone | Opens the app with a link or intent that starts the oven | No URL scheme, no deep links, no exported component of our own except the launcher. AndroidX adds a receiver that only the system may call | done |
 | Malicious dependency | Ships code to users | Few runtime packages (Preact, Capacitor and its plugins), exact versions, lockfile, `npm ci`, dependency review, OSV, licence check, Dependabot with a delay | done |
 | Any code in the app | Sends a firmware or unknown command | One allowlist; every transport checks each frame again before writing; the UI cannot import the protocol (lint rule); only `0101` is written to | done |

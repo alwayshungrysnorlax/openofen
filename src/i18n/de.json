@@ -147,6 +147,8 @@
   "about.version": "Version {version}",
   "about.risk": "Benutzung auf eigene Gefahr. Bleib beim Ofen, solange er läuft. Der Knopf am Ofen und der Netzstecker gehen immer vor.",
   "about.privacy": "Keine Daten verlassen dieses Gerät. Kein Konto, keine Werbung, kein Tracking.",
+  "about.privacyLink": "Datenschutzerklärung im Browser öffnen",
+  "about.support": "Fragen oder Probleme? Schreib an {email}.",
   "about.imprint": "Impressum",
   "about.imprintPending": "Wird vor der Veröffentlichung ergänzt.",
   "about.licences": "Lizenzen",

@@ -38,6 +38,32 @@ Unofficial app for the BZO 3.0 oven. Not a product of the manufacturer and not a
 > The app controls a household oven over Bluetooth LE. No oven is needed for the review: tap "Ohne Ofen ausprobieren" / "Try without an oven" on the first screen. Hold the round button to start, tap "Vorspulen" / "Skip ahead" to reach the end. A video with the real oven is attached.
 > The app is unofficial and says so. It names the oven model only to state what it works with. The Bluetooth protocol was observed on the developer's own oven; the app contains no code or assets of the manufacturer.
 
+## App Store Connect
+
+| Field | Entry |
+|---|---|
+| Version | 0.9.0. The entry created by Apple says 1.0 and has to be changed |
+| Subtitle | German "Dein Ofen, per Bluetooth", English "Your oven, over Bluetooth" |
+| Keywords, German | backofen,ofen,bzo,bzo3,bluetooth,brötchen,semmel,aufbacken,backen,restzeit,küche,timer |
+| Keywords, English | oven,bzo,bzo3,bluetooth,rolls,bread,baking,kitchen,timer,open source |
+| Description | The texts above |
+| Category | Food & Drink, second Utilities |
+| Support URL | https://s0urced.com/de/help/openofen/, English https://s0urced.com/help/openofen/ |
+| Marketing URL | https://s0urced.com/de/openofen/, English https://s0urced.com/openofen/ |
+| Privacy policy | https://s0urced.com/de/privacy/#openofen, English https://s0urced.com/privacy/#openofen |
+| App privacy | Data not collected |
+| Age rating | No to every question |
+| Content rights | No third-party content |
+| Price, availability | Free. Germany, Austria, Switzerland; not mainland China |
+| Trader status (EU) | Decision of the owner |
+| Sign-in for the review | Not required |
+| Review notes | The text above, plus the video as attachment |
+| Release | Manually, after the approval |
+
+Pictures: `npm run store-images`, then `native/store/iphone/` for the 6.9 inch display. Never name the manufacturer in any field, the keywords included.
+
+Before submitting: the pages above are online, the imprint in the app is complete, and the build was made with "internal only" unticked.
+
 ## Google Play forms
 
 Answers for the Play Console. The wording there may differ a little.
@@ -47,7 +73,7 @@ Answers for the Play Console. The wording there may differ a little.
 | App or game, price | App, free. Free can never be changed to paid |
 | Category | House & Home |
 | Default language | German (de-DE), plus English (en-GB) |
-| Privacy policy | https://github.com/alwayshungrysnorlax/openofen/blob/main/PRIVACY.md |
+| Privacy policy | https://s0urced.com/de/privacy/#openofen |
 | App access | All functions are available without a login. Add the reviewer notes above |
 | Ads | None |
 | Content rating | Category "All other app types"; every question no |
