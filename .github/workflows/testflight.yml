@@ -8,6 +8,11 @@ on:
         description: Only for internal testers. Such a build can never go to the App Store.
         type: boolean
         default: true
+      runner:
+        description: Which Mac. The Intel ones have the same Xcode and their own queue, for days when no other is free.
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 
 permissions:
   contents: read
@@ -38,7 +43,7 @@ jobs:
   archive:
     needs: test
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 40
     steps:
       - *checkout
@@ -65,7 +70,7 @@ jobs:
   # Sees the Apple key: no checkout, no npm, nothing but Apple's own tools.
   upload:
     needs: archive
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
     environment: testflight
     steps:
